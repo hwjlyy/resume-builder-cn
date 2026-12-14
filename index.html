@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中文简历生成器｜一页简历在线填写导出</title>
+<meta name="description" content="免费中文简历生成器：在线填写、实时预览一页 A4 简历、导出 PDF。资料只存浏览器本地，不上传。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>中文简历生成器</h1>
+    <p>一页简历在线填写导出 · 资料只存你的浏览器，不上传</p>
+  </div>
+  <div class="actions">
+    <button id="btn-sample" type="button">填入示例</button>
+    <button id="btn-clear-sample" type="button">清空示例</button>
+    <button id="btn-export" type="button">导出 JSON</button>
+    <label class="btn-file">导入 JSON<input id="file-import" type="file" accept="application/json,.json" hidden></label>
+    <button id="btn-clear" type="button" class="danger">清空全部</button>
+    <button id="btn-print" type="button" class="primary">打印 / 导出 PDF</button>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="editor" aria-label="简历编辑区">
+    <div class="toolbar">
+      <label>主题
+        <select id="opt-theme">
+          <option value="blue">经典蓝</option>
+          <option value="gray">极简灰</option>
+        </select>
+      </label>
+      <label>字号
+        <select id="opt-font">
+          <option value="normal">标准</option>
+          <option value="small">小一号（内容多时）</option>
+          <option value="large">大一号</option>
+        </select>
+      </label>
+    </div>
+    <p id="overflow-hint" class="hint" hidden>⚠️ 内容可能超过一页：试试删减经历描述，或把字号切到「小一号」。</p>
+    <p id="save-hint" class="hint ok">已自动保存到浏览器本地</p>
+
+    <fieldset>
+      <legend>基本信息</legend>
+      <div class="grid2">
+        <label>姓名<input data-field="name" placeholder="如：张三"></label>
+        <label>意向岗位<input data-field="title" placeholder="如：运营助理"></label>
+        <label>所在城市<input data-field="city" placeholder="如：杭州"></label>
+        <label>电话<input data-field="phone" placeholder="如：13800000000"></label>
+        <label class="span2">邮箱<input data-field="email" placeholder="如：zhangsan@example.com"></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>教育背景</legend>
+      <div class="grid2">
+        <label>学校<input data-field="school" placeholder="如：某大学"></label>
+        <label>专业<input data-field="major" placeholder="如：计算机科学与技术"></label>
+        <label>学历<input data-field="degree" placeholder="如：本科"></label>
+        <label>时间<input data-field="eduPeriod" placeholder="如：2023.09 - 2027.06"></label>
+        <label class="span2">补充（绩点/主修课程/荣誉，可选）<textarea data-field="eduNote" rows="2"></textarea></label>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>实习 / 工作经历</legend>
+      <div id="list-work"></div>
+      <button type="button" class="add" data-add="work">＋ 添加一段经历</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>校园 / 项目经历</legend>
+      <div id="list-project"></div>
+      <button type="button" class="add" data-add="project">＋ 添加一段经历</button>
+    </fieldset>
+
+    <fieldset>
+      <legend>技能证书</legend>
+      <label>每行一项<textarea data-field="skills" rows="4" placeholder="如：Excel / PPT 熟练&#10;英语四级"></textarea></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>自我评价</legend>
+      <label><textarea data-field="summary" rows="4" placeholder="用 2-3 句话写清你的优势和能做的事"></textarea></label>
+    </fieldset>
+  </section>
+
+  <section class="preview-wrap" aria-label="简历预览区">
+    <div id="sheet" class="sheet" data-theme="blue" data-font="normal"></div>
+  </section>
+</main>
+
+<footer class="foot">开源项目 Resume Builder CN · 数据只保存在浏览器 localStorage · 导出 PDF 时在打印窗口选择「另存为 PDF」</footer>
+<script src="app.js"></script>
+</body>
+</html>

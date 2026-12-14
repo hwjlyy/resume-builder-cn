@@ -1,0 +1,4 @@
+# 个人简历导出文件，绝不提交
+resume.json
+*.local.json
+.DS_Store
