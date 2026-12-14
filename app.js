@@ -126,8 +126,16 @@ if (typeof document !== "undefined") {
       section("自我评价", state.summary
         ? '<p class="r-desc">' + escapeHtml(state.summary) + "</p>" : "");
     var hint = document.getElementById("overflow-hint");
-    /* A4 at 96dpi ≈ 1123px tall; warn when content grows past one page. */
-    hint.hidden = sheet.scrollHeight <= 1140;
+    /* A4 at 96dpi ≈ 794x1123px. The on-screen sheet may be narrower than
+       210mm, so measure the real content height (not min-height) and scale
+       it to full A4 width before comparing with one page. */
+    var last = sheet.lastElementChild;
+    var contentH = last
+      ? last.getBoundingClientRect().bottom - sheet.getBoundingClientRect().top +
+        parseFloat(getComputedStyle(sheet).paddingBottom)
+      : 0;
+    var scaledH = sheet.offsetWidth ? contentH * (794 / sheet.offsetWidth) : contentH;
+    hint.hidden = scaledH <= 1123;
   }
 
   function renderList(key) {
@@ -218,5 +226,6 @@ if (typeof document !== "undefined") {
     e.target.value = "";
   });
 
+  window.addEventListener("resize", render);
   syncForm();
 }
